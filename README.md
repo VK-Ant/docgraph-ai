@@ -36,38 +36,9 @@ Prometheus, Grafana, Loki, and an OpenTelemetry Collector are not required or de
 
 ## Architecture
 
-```text
-                         Browser
-                            |
-                            v
-              +---------------------------+
-              | FRONTEND                  |
-              | Streamlit UI :8501        |
-              | Document workflow + UI   |
-              +-------------+-------------+
-                            |
-                    HTTP / API calls
-                            |
-                            v
-              +---------------------------+
-              | BACKEND                  |
-              | FastAPI gateway :8000    |
-              | /health                  |
-              | /api/llm/generate        |
-              | /metrics/summary         |
-              +-------------+-------------+
-                            |
-                 Provider adapter layer
-            +---------------+----------------+
-            |               |                |
-            v               v                v
-        Ollama            vLLM            SGLang
-      native API      OpenAI-compatible  OpenAI-compatible
-            |               |                |
-            +---------------+----------------+
-                            |
-                    Model inference
-```
+<p align="center">
+  <img src="assets/DocGraph AI Architecture Infographic.png" alt="DocGraph AI — Modular Document Intelligence and GraphRAG Platform" width="100%">
+</p>
 
 **Deployment boundary:** the Streamlit frontend and FastAPI gateway are separate application workloads. Ollama, vLLM, and SGLang are independent inference services. They are not automatically installed inside either application container. Configure one reachable inference endpoint at a time for this sample deployment.
 
