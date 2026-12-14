@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  namespace: docgraph-ai
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: frontend}
+  template:
+    metadata:
+      labels: {app: frontend}
+    spec:
+      securityContext: {runAsUser: 1000, runAsGroup: 1000, fsGroup: 1000, runAsNonRoot: true}
+      volumes: [{name: data, persistentVolumeClaim: {claimName: docgraph-ai-data}}]
+      containers:
+        - name: frontend
+          image: docgraph-ai:1.0.8
+          imagePullPolicy: IfNotPresent
+          command: ["streamlit", "run", "app.py", "--server.address", "0.0.0.0", "--server.port", "8501"]
+          ports: [{name: http, containerPort: 8501}]
+          envFrom:
+            - configMapRef: {name: docgraph-ai-config}
+            - secretRef: {name: docgraph-ai-secrets, optional: true}
+          volumeMounts: [{name: data, mountPath: /app/data}]
+          env: [{name: LLM_API_URL, value: "http://backend:8000"}]
+          resources:
+            requests: {cpu: "100m", memory: "256Mi"}
+            limits: {cpu: "1", memory: "1Gi"}
+          readinessProbe: {httpGet: {path: /_stcore/health, port: 8501}, initialDelaySeconds: 10, periodSeconds: 10}
+          livenessProbe: {httpGet: {path: /_stcore/health, port: 8501}, initialDelaySeconds: 30, periodSeconds: 20}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+  namespace: docgraph-ai
+spec:
+  type: ClusterIP
+  selector: {app: frontend}
+  ports: [{name: http, port: 8501, targetPort: 8501}]
+

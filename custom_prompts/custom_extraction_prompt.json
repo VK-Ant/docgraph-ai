@@ -1,0 +1,80 @@
+{
+  "description": "Custom prompt template for domain-specific extraction",
+  "examples": [
+    {
+      "name": "medical_record_prompt",
+      "prompt": "You are a medical record parser.\nExtract patient name, diagnosis, and prescribed medications.\nReturn JSON only.\n\nDocument:\n{context}\n\nJSON:",
+      "schema": {
+        "patient_name": "string",
+        "diagnosis": "string",
+        "medications": "array"
+      }
+    },
+    {
+      "name": "invoice_with_line_items",
+      "prompt": "Extract all invoice fields including line items.\nEach line item has: description, quantity, unit_price, amount.\nReturn JSON matching the schema exactly.\n\nSchema: {schema}\n\nDocument:\n{context}\n\nJSON:",
+      "schema": {
+        "invoice_number": "string",
+        "vendor": "string",
+        "customer": "string",
+        "date": "date",
+        "line_items": [
+          {
+            "description": "string",
+            "quantity": "number",
+            "unit_price": "number",
+            "amount": "number"
+          }
+        ],
+        "subtotal": "number",
+        "tax": "number",
+        "total": "number"
+      }
+    },
+    {
+      "name": "resume_parser",
+      "prompt": "Parse this resume into structured fields.\nExtract contact info, education, work experience, and skills.\nReturn JSON only.\n\nDocument:\n{context}\n\nJSON:",
+      "schema": {
+        "name": "string",
+        "email": "string",
+        "phone": "string",
+        "education": [
+          {
+            "degree": "string",
+            "institution": "string",
+            "year": "number"
+          }
+        ],
+        "experience": [
+          {
+            "title": "string",
+            "company": "string",
+            "duration": "string",
+            "highlights": "array"
+          }
+        ],
+        "skills": "array"
+      }
+    },
+    {
+      "name": "receipt_with_system_prompt",
+      "system_prompt": "You are an accounting assistant specializing in expense tracking.",
+      "prompt": "Extract receipt details for expense reporting.\n\nDocument:\n{context}\n\nReturn JSON:",
+      "schema": {
+        "merchant": "string",
+        "date": "date",
+        "items": [
+          {
+            "name": "string",
+            "price": "number"
+          }
+        ],
+        "subtotal": "number",
+        "tax": "number",
+        "tip": "number",
+        "total": "number",
+        "payment_method": "string"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "domain": "legal - contract analysis",
+  "document_types": ["contract", "agreement", "amendment", "nda", "mou", "sow"],
+  "entities": [
+    "party", "clause", "obligation", "term",
+    "jurisdiction", "governing_law", "arbitration"
+  ],
+  "fields": [
+    "contract_title", "contract_type", "contract_number",
+    "party_a", "party_a_address", "party_a_signatory",
+    "party_b", "party_b_address", "party_b_signatory",
+    "effective_date", "expiration_date", "renewal_terms",
+    "total_value", "payment_schedule", "payment_terms",
+    "governing_law", "jurisdiction", "dispute_resolution",
+    "termination_clause", "confidentiality_clause",
+    "indemnification", "liability_cap",
+    "signatures", "execution_date"
+  ],
+  "synonyms": {
+    "party_a": ["first party", "company", "licensor", "seller", "service provider"],
+    "party_b": ["second party", "client", "licensee", "buyer", "customer"],
+    "effective_date": ["commencement date", "start date", "effective date"],
+    "expiration_date": ["end date", "termination date", "expiry date"],
+    "total_value": ["contract value", "total consideration", "aggregate amount"]
+  },
+  "answer_policy": "Cite specific clause numbers. Distinguish obligations from permissions. Flag ambiguous or missing terms. Never interpret legal meaning -- present as extracted.",
+  "graph_policy": "Build party-obligation-clause relationships. Link amendments to parent contracts. Track cross-references between clauses."
+}

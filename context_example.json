@@ -1,0 +1,18 @@
+{
+  "domain": "Accounts Payable / Enterprise Documents",
+  "document_types": ["invoice", "claim", "lot"],
+  "entities": ["invoice", "vendor", "customer", "order", "purchase_order", "claim", "lot"],
+  "fields": [
+    "invoice_number", "vendor", "customer", "invoice_date", "due_date",
+    "purchase_order", "order_id", "subtotal", "tax", "total", "balance_due"
+  ],
+  "synonyms": {
+    "vendor": ["vendor", "supplier", "seller", "merchant", "billed by"],
+    "customer": ["customer", "buyer", "bill to", "client", "billed to"],
+    "balance_due": ["balance due", "amount due", "outstanding", "open balance"],
+    "total": ["invoice total", "grand total", "total amount", "invoice value"]
+  },
+  "answer_policy": "Answer only from retrieved evidence. If multiple records match, list all relevant records. Never invent missing values.",
+  "graph_policy": "Connect invoices to vendors, customers, orders, purchase orders and financial facts. Highlight only the traversal used by the question.",
+  "expert_instructions": "Use the domain vocabulary and relationship rules supplied here as the context-engineering layer."
+}

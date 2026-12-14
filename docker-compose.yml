@@ -1,0 +1,34 @@
+services:
+  backend:
+    build: .
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    env_file: .env
+    environment:
+      METRICS_FILE: /app/data/telemetry/llm_metrics.jsonl
+      PIPELINE_SPANS_FILE: /app/data/telemetry/pipeline_spans.jsonl
+      DOCGRAPH_DOCKER_COMPOSE: "1"
+    volumes:
+      - ./data:/app/data
+    ports:
+      # Host 8001 avoids colliding with a local vLLM server on host port 8000.
+      - "8001:8000"
+    restart: unless-stopped
+
+  frontend:
+    build: .
+    command: streamlit run app.py --server.address 0.0.0.0 --server.port 8501
+    env_file: .env
+    environment:
+      LLM_API_URL: http://backend:8000
+      METRICS_FILE: /app/data/telemetry/llm_metrics.jsonl
+      PIPELINE_SPANS_FILE: /app/data/telemetry/pipeline_spans.jsonl
+      DOCGRAPH_DOCKER_COMPOSE: "1"
+      # The backend is the only process that calls the inference engine.
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "8501:8501"
+    depends_on:
+      backend:
+        condition: service_started
+    restart: unless-stopped

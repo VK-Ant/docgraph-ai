@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: docgraph-ai
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: backend}
+  template:
+    metadata:
+      labels: {app: backend}
+    spec:
+      securityContext: {runAsUser: 1000, runAsGroup: 1000, fsGroup: 1000, runAsNonRoot: true}
+      volumes: [{name: data, persistentVolumeClaim: {claimName: docgraph-ai-data}}]
+      containers:
+        - name: backend
+          image: docgraph-ai:1.0.8
+          imagePullPolicy: IfNotPresent
+          command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+          ports: [{name: http, containerPort: 8000}]
+          envFrom:
+            - configMapRef: {name: docgraph-ai-config}
+            - secretRef: {name: docgraph-ai-secrets, optional: true}
+          volumeMounts: [{name: data, mountPath: /app/data}]
+          env: [{name: LLM_API_URL, value: ""}]
+          resources:
+            requests: {cpu: "200m", memory: "512Mi"}
+            limits: {cpu: "2", memory: "2Gi"}
+          readinessProbe: {httpGet: {path: /health, port: 8000}, initialDelaySeconds: 5, periodSeconds: 10}
+          livenessProbe: {httpGet: {path: /health, port: 8000}, initialDelaySeconds: 15, periodSeconds: 20}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: docgraph-ai
+spec:
+  selector: {app: backend}
+  ports: [{name: http, port: 8000, targetPort: 8000}]
+# Optional only when the backend itself needs direct NVIDIA GPU visibility:
+# add this under the container resources.limits after installing the NVIDIA
+# device plugin/operator in the cluster:
+#   nvidia.com/gpu: 1
+

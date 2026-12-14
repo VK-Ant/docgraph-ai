@@ -1,0 +1,26 @@
+{
+  "domain": "healthcare - medical records processing",
+  "document_types": ["medical_record", "lab_report", "prescription", "discharge_summary", "referral"],
+  "entities": [
+    "patient", "provider", "facility", "diagnosis",
+    "medication", "procedure", "lab_test", "insurance"
+  ],
+  "fields": [
+    "patient_name", "patient_id", "date_of_birth",
+    "provider_name", "provider_id", "facility_name",
+    "visit_date", "visit_type",
+    "diagnosis_code", "diagnosis_description",
+    "medications", "dosage", "frequency",
+    "lab_test_name", "lab_result", "reference_range",
+    "procedure_code", "procedure_description",
+    "insurance_id", "insurance_provider"
+  ],
+  "synonyms": {
+    "patient_name": ["patient", "name", "client"],
+    "provider_name": ["physician", "doctor", "provider", "attending", "clinician"],
+    "diagnosis_code": ["ICD code", "diagnosis code", "ICD-10"],
+    "medications": ["medication", "drug", "prescription", "Rx"]
+  },
+  "answer_policy": "Extract exact medical values. Never infer diagnoses. Preserve lab values with units. Flag any value outside reference range.",
+  "graph_policy": "Build patient-provider-diagnosis relationships. Link medications to diagnoses. Track lab result trends across visits."
+}

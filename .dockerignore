@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+!.env.docker.example
+.venv/
+.git/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/
+reports/
+*.log
+.DS_Store
+tests/
+deploy/

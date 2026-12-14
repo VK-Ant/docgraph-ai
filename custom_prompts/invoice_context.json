@@ -1,0 +1,32 @@
+{
+  "domain": "accounts payable - invoice processing",
+  "document_types": ["invoice", "credit_note", "debit_note", "proforma"],
+  "entities": [
+    "invoice", "vendor", "customer", "purchase_order",
+    "line_item", "tax_id", "payment_terms", "currency"
+  ],
+  "fields": [
+    "invoice_number", "vendor", "vendor_address", "vendor_tax_id",
+    "customer", "customer_address", "ship_to",
+    "invoice_date", "due_date", "payment_terms",
+    "purchase_order", "order_id",
+    "currency", "subtotal", "discount", "tax", "tax_rate",
+    "total", "balance_due", "amount_paid"
+  ],
+  "synonyms": {
+    "balance_due": ["balance due", "amount due", "outstanding", "net payable"],
+    "total": ["invoice total", "grand total", "total amount", "gross amount"],
+    "vendor": ["vendor", "supplier", "seller", "merchant", "billed by", "from"],
+    "customer": ["customer", "buyer", "bill to", "billed to", "client", "sold to"],
+    "tax": ["tax", "VAT", "GST", "sales tax", "service tax"],
+    "discount": ["discount", "rebate", "allowance", "credit"]
+  },
+  "validation_rules": {
+    "invoice_number": "required, alphanumeric with hyphens",
+    "total": "must be positive number",
+    "balance_due": "must be >= 0 and <= total",
+    "tax_rate": "percentage between 0 and 100"
+  },
+  "answer_policy": "Answer only from retrieved evidence. Report all matching records. Never invent values. Always include invoice number as reference.",
+  "graph_policy": "Build vendor-invoice-customer triangles. Link invoices sharing vendors or customers. Track financial flows."
+}

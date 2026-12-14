@@ -1,0 +1,23 @@
+streamlit>=1.56,<2
+pandas>=2.0
+PyMuPDF>=1.26
+networkx>=3.2
+pyvis>=0.3.2
+requests>=2.31
+psutil>=5.9
+watchdog>=4.0
+rapidfuzz>=3.9
+PyYAML>=6.0
+llmevalkit>=6.0
+adaptive-intelligence>=4.0.7
+docqwise>=0.4,<1
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pydantic>=2.6
+opentelemetry-api>=1.24
+opentelemetry-sdk>=1.24
+# Optional NVIDIA GPU telemetry: pip install nvidia-ml-py
+opentelemetry-exporter-otlp>=1.24
+
+# Load project .env files for local Windows/macOS/Linux execution.
+python-dotenv>=1.0,<2

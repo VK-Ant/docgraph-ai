@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.streamlit/secrets.toml
+data/uploads/*
+data/text/*
+data/records/*
+data/reports/*
+data/audit_logs/*
+data/adaptive_feedback/*
+data/telemetry/*
+reports/*
+*.log
+.DS_Store
+
+# Local Kubernetes credentials
+secret.yaml
