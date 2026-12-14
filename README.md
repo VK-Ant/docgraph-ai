@@ -481,21 +481,6 @@ For the deployed Kubernetes smoke test, run `scripts/kind-deploy.ps1` followed b
 - Never commit `.env`, credentials, uploaded documents, extracted customer data, telemetry containing sensitive data, or generated audit records.
 - Review the included third-party and AntGuard license notices before publishing. Add/retain a root `LICENSE` only after confirming the intended license for the complete repository and all bundled components.
 
-## 8. Known boundaries and production-readiness checklist
-
-This release is a useful public engineering/demo project and production-oriented foundation, but not a fully hardened production service.
-
-Before production use, complete and validate at least:
-
-- [ ] Confirm licensing and add the appropriate root `LICENSE`.
-- [ ] Use a secret manager/Kubernetes Secrets and rotate credentials.
-- [ ] Configure TLS/Ingress and network policies.
-- [ ] Choose production-grade persistent storage, backup, and restore.
-- [ ] Test concurrent requests, queueing, timeouts, retries, and rate limits.
-- [ ] Add CI, dependency/security scanning, image scanning, and release automation.
-- [ ] Validate multi-replica behavior and shared state; current sample uses a shared local data volume.
-- [ ] Run end-to-end tests with the actual inference engine and representative documents.
-- [ ] Review privacy, retention, and audit-log policies.
 
 ## Validation record
 
@@ -530,3 +515,11 @@ To debug spans locally, set `OTEL_CONSOLE_EXPORT=true` in `.env`. For a future O
 ### RAG implementation boundary
 
 The current query path uses DocGraph AI's in-project record search, graph expansion, evidence-context builder, and selected-LLM synthesis. `ecosystem/docqwise_adapter.py` currently reports whether the DocQWise package is installed but deliberately does not call an undocumented DocQWise API. Do not interpret the package-installed status as proof that DocQWise's own RAG runtime is executing. A dedicated DocQWise adapter can be wired when its installed version's documented API contract is pinned and tested.
+
+## Project
+
+Built and maintained as part of **[Arikizui Lab](https://vk-ant.github.io/arikizui-lab/)**.
+
+## License
+
+This project is licensed under the **Apache License 2.0**. See [LICENSE](LICENSE).
